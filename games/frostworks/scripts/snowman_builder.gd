@@ -7,6 +7,7 @@ signal ball_stacked(count: int)
 const MAX_BALLS := 3
 const MIN_RADIUS := 0.28
 const MAX_RADIUS := 1.62
+const PACKED_SNOW_KG_PER_M3 := 300.0
 const PLACEMENT_REACH := 2.65
 const DECORATIONS := [&"eyes", &"nose", &"mouth", &"buttons", &"left_arm", &"right_arm", &"scarf", &"hat", &"pipe", &"broom", &"pinecone"]
 const PALETTES := [Color("b9363d"), Color("277b80"), Color("bf8532"), Color("66548b")]
@@ -121,6 +122,28 @@ func roll(displacement: Vector3, yard_limit := 10.5) -> float:
 	update_loose()
 	changed.emit()
 	return distance
+
+## Radius tracks the volume collected by roll(). Shaping redistributes the
+## same snow, so neither the vertical stretch nor stack overlap changes mass.
+static func ball_mass_kg(radius: float) -> float:
+	return (4.0 * PI / 3.0) * radius * radius * radius * PACKED_SNOW_KG_PER_M3
+
+func rolling_mass_kg() -> float:
+	return ball_mass_kg(rolling_radius) if loose.visible else 0.0
+
+func total_mass_kg() -> float:
+	var total := rolling_mass_kg()
+	for piece: Dictionary in balls:
+		total += ball_mass_kg(piece.radius)
+	return total
+
+func rolling_speed_mps() -> float:
+	if not loose.visible:
+		return 0.0
+	# Ease into resistance as snow accumulates. Keep a positive floor even
+	# when the active ball reaches the cap, independent of the parked stack.
+	var t := clampf(inverse_lerp(ball_mass_kg(MIN_RADIUS),ball_mass_kg(MAX_RADIUS),rolling_mass_kg()),0.0,1.0)
+	return lerpf(5.0,2.8,2.0*t/(1.0+t))
 
 func shape(amount: float) -> void:
 	if loose.visible:

@@ -48,7 +48,7 @@ func run() -> void:
 		pretend_scene.add_child(peer)
 		peers.append(peer)
 	game.open_lobby()
-	check(host.host_match(capacity,"Host Player",port,3.0)==OK,"Real scene hosts")
+	check(host.host_match(capacity,"Host Player",port,3.0,Network.TRANSPORT_ENET,"127.0.0.1")==OK,"Real scene hosts")
 	for i in range(capacity-2):
 		check(peers[i].join_match("127.0.0.1","Guest%d" % i,port)==OK,"Guest connects")
 	check(await wait_for(func(): return host.get_players().size()==capacity-1,8000),"All but one seat is filled")

@@ -304,6 +304,10 @@ for name, bone, point in [
     print("SOCKET", name, bone, tuple(ob.matrix_world.translation), flush=True)
 
 bpy.data.objects.remove(source, do_unlink=True)
+import sys
+sys.path.insert(0, str(tools))
+import winter_scout
+winter_scout.build(tools, alternates, created, apply_skin, material, cloth, ease)
 bpy.ops.object.select_all(action="DESELECT")
 rig.select_set(True)
 for ob in [*created.values(), *sockets.objects]:
@@ -320,6 +324,8 @@ rig.select_set(True)
 bpy.context.view_layer.objects.active = rig
 bpy.ops.file.pack_all()
 bpy.ops.wm.save_as_mainfile(filepath=str(tools/"avatar_kit.blend"))
+if "--kit-only" in sys.argv:
+    sys.exit(0)
 
 # Render both assemblies as proof that all seams remain aligned.
 camera = bpy.data.objects.new("PreviewCamera", bpy.data.cameras.new("PreviewCamera"))
@@ -351,6 +357,8 @@ for family in ("Head","Hat","Torso","Arm_L","Arm_R"):
     ob.hide_render = True
     ob.hide_set(True)
 for ob in alternates.objects:
+    if ob.name not in {"Head_Round", "Hat_Tall", "Torso_Broad", "Arm_L_Padded", "Arm_R_Padded"}:
+        continue
     ob.hide_render = False
     ob.hide_set(False)
 scarf.hide_render = False

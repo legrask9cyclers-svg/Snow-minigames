@@ -27,8 +27,8 @@ func sample(radius: Array, ids: Array, palette: int, drift: float) -> Dictionary
 ## Practice uses only the player's sculpture. QA may supply additional real test
 ## snapshots to exercise the elimination sequence, but the public round never
 ## creates opponent entries by itself.
-func begin(player: Dictionary) -> void:
-	begin_contest([{"name":"YOU","build":player}])
+func begin(player: Dictionary, appearance := 0) -> void:
+	begin_contest([{"name":"YOU","build":player,"appearance":appearance}])
 
 func begin_contest(entries: Array) -> void:
 	for child in get_children():
@@ -98,7 +98,7 @@ func make_platform(row: Dictionary, at: Vector3) -> void:
 	model.showcase(row.build)
 	model.position.x = -0.43
 	model.scale = Vector3.ONE*0.82
-	make_contestant(cargo,row.slot)
+	make_contestant(cargo,row.get("appearance",row.slot))
 	var title := Label3D.new()
 	root.add_child(title)
 	title.text = row.name

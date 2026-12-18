@@ -1,0 +1,6 @@
+[
+  {"species":"Yellow perch", "min_g":140, "max_g":720, "frequency":39, "cents_per_kg":1550, "fight":0.30},
+  {"species":"Brook trout", "min_g":300, "max_g":1900, "frequency":32, "cents_per_kg":1890, "fight":0.60},
+  {"species":"Northern pike", "min_g":1100, "max_g":5300, "frequency":17, "cents_per_kg":680, "fight":0.90},
+  {"species":"Walleye", "min_g":600, "max_g":3200, "frequency":12, "cents_per_kg":1640, "fight":0.78}
+]

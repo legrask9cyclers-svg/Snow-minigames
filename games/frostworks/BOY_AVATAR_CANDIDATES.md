@@ -1,6 +1,6 @@
 # Frostworks boy avatar candidates
 
-The current Explorer kit has one base face and haircut. These free Meshy community listings offer possible complementary boy characters or head modules. The Young Explorer model was downloaded from the free Meshy community library after the initial shortlist. No Meshy credits were spent. The listed candidates were researched from their community pages, and remaining licenses must be confirmed before downloading.
+The playable kit now includes a second face source and three swappable hair silhouettes. These free Meshy community listings offer possible complementary boy characters or head modules. The Young Explorer model was downloaded from the free Meshy community library after the initial shortlist. No Meshy credits were spent. The listed candidates were researched from their community pages, and remaining licenses must be confirmed before downloading.
 
 ## CC0 confirmed in the listing
 
@@ -18,7 +18,7 @@ The current Explorer kit has one base face and haircut. These free Meshy communi
 
 The candidate is 4.21 MB with 20,000 triangles, 9,998 connected Blender vertices, one material and three 1024 x 1024 PBR maps. Blender normalized it to 1.898 m height, center origin (matching the original Explorer geometry convention), 1.158 m width and .562 m depth. The forearms are free of the torso in a neutral A-pose and the distinct swept/spiky brown hair silhouettes survive reduction. Front and three-quarter renders were inspected. Fine surface facets are visible in the hair at close range; future head extraction should retain additional geometry if needed.
 
-This is an unrigged, full-body inspection candidate. His shorts and bare hands make head/hair donation the most direct winter integration route. The raw CC0 download is retained at `C:/Users/marle/Downloads/Meshy_AI_Young_Explorer_20261202_texture.glb` (78.8 MB). The existing contestant actor has not been changed.
+This is an unrigged, full-body inspection candidate. His shorts and bare hands make head/hair donation the most direct winter integration route. The raw CC0 download is retained at `C:/Users/marle/Downloads/Meshy_AI_Young_Explorer_20261202_texture.glb` (78.8 MB). The source GLB stays unmodified. Its head and hair now ship in the skinned winter kit.
 
 ## Promising leads requiring license verification
 
@@ -29,12 +29,8 @@ This is an unrigged, full-body inspection candidate. His shorts and bare hands m
 
 The listings for the ice skater and snowball boy were deprioritized because they include posed limbs, skating gear, held props or a sculpted ground base. These add avoidable mesh reconstruction and rigging work.
 
-## Next-session quality gates
+## Integrated donor
 
-1. In Meshy community, open the most promising listings and verify CC0 and a free GLB download before acquisition. Compare their actual model previews against [the original Alpine Explorer](https://www.meshy.ai/posts/alpine-explorer-stylized-game-character-01a25584-c48f-7704-b039-0d4024690c56).
-2. Inspect source GLBs in Blender. Verify neutral arm clearance, actual skin and topology, texture detail, limb proportions and visible hair silhouettes. Keep the raw file separately.
-3. Reduce to the current character budget, approximately 12–20K triangles and 1K PBR maps. Retain useful hair geometry and original UVs. Fit the existing named anatomical rig or build a compatible rig as needed.
-4. Render the candidate front, side and in the game's actual walking, pushing, celebration and fall states. Confirm grounded boots, stable joints, compatible scale and visually distinct silhouette before integrating.
-5. Update the modular strategy to use a genuine second base character and real hair shape options. Ensure hair under hats, cropped hair, and bare-head selections each have complete geometry.
+The [Young Explorer listing](https://www.meshy.ai/posts/low-poly-young-explorer-01a2351b-6b36-73d9-9247-c758f03341c3) by HoloWalrus879 was rechecked as CC0. No paid generation was used. The Scout and Summit faces retain the donor portrait and change jaw, cheek, eye-area and nose geometry. Spiky, cropped and swept mesh variants preserve a common seam. The Alpine winter rig supplies the body, padded sleeves, mittens, trousers and boots. A fitted knit collar fills the transition to the donor head. Harbour and Pilot hats fit the cropped hair. See [assembly, gameplay captures and tests](AVATAR_KIT.md).
 
-The current verified game and avatar kit remain intact.
+Both new faces derive from the same donor. The fine hair facets and small facial differences are most visible in the lineup. The gameplay camera emphasizes silhouette. The remaining library leads are optional and should be checked individually before use.

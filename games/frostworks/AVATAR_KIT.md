@@ -1,13 +1,17 @@
 # Frostworks modular Explorer kit
 
-The editable [Blender source](tools/avatar_kit.blend) and skinned [game asset](assets/avatar_kit.glb) reuse the existing CC0 Alpine Explorer model and locally fitted ExplorerRig. The original `alpine_explorer.glb` is unchanged. [Classic assembly](tools/avatar_kit_previews/classic.png), [alternate with scarf](tools/avatar_kit_previews/alternate.png), [poncho](tools/avatar_kit_previews/poncho.png) and [12 contestants in Godot](tools/avatar_kit_previews/game-lineup.png) show the actual exported pieces.
+The editable [Blender source](tools/avatar_kit.blend) and skinned [game asset](assets/avatar_kit.glb) combine the CC0 Alpine and Young Explorer models on the locally fitted ExplorerRig. The original `alpine_explorer.glb` is unchanged. [Classic assembly](tools/avatar_kit_previews/classic.png), [alternate with scarf](tools/avatar_kit_previews/alternate.png), [poncho](tools/avatar_kit_previews/poncho.png) and [12 contestants in Godot](tools/avatar_kit_previews/game-lineup.png) show the actual exported pieces.
 
 ## Editable components
 
 | Family | Default | Alternate |
 | --- | --- | --- |
 | Head/face and hair | Head_Classic | Head_Round |
-| Headwear | Hat_Beanie | Hat_Tall |
+| Alpine headwear | Hat_Beanie | Hat_Tall |
+| Young Explorer face | Head_Scout | Head_Summit |
+| Young Explorer hair | Hair_Spiky | Hair_Cropped, Hair_Swept |
+| Young Explorer headwear | Bare crown | Hat_Harbour, Hat_Pilot over Hair_Cropped |
+| Young Explorer neck | Accessory_Gaiter | Required with either Young Explorer face |
 | Coat/upper body | Torso_Classic | Torso_Broad |
 | Left sleeve/mitten | Arm_L_Classic | Arm_L_Padded |
 | Right sleeve/mitten | Arm_R_Classic | Arm_R_Padded |
@@ -15,9 +19,9 @@ The editable [Blender source](tools/avatar_kit.blend) and skinned [game asset](a
 | Boots | Boots_Classic | |
 | Optional outerwear | | Accessory_Scarf, Accessory_Poncho |
 
-In Blender, choose one object from each of the five swappable families and keep both lower-body pieces visible. Optional clothing is independently skinned. The default assembly is a complete partition of all 11,896 original triangles. The alternate modules have different vertex shapes, with original seam positions and skin weights retained. The 14-mesh kit contains one skin, 17 bones, 21,714 triangles across all variants, three original PBR maps and four solid-colour accessory materials. The GLB is 5.16 MB and the packed Blender source is 4.84 MB.
+In Blender, choose one object from each of the five swappable families and keep both lower-body pieces visible. Optional clothing is independently skinned. The default assembly is a complete partition of all 11,896 original triangles. The alternate modules have different vertex shapes, with original seam positions and skin weights retained. The 22-mesh kit contains one skin, 17 bones, 11 sockets, 37,902 triangles across all variants and two sets of three 1K PBR maps. Only 11,896–17,338 triangles are visible on a single builder. The GLB is 9.48 MB and the Blender source is 8.68 MB.
 
-The classic hat and tall hat are fitted to the same hairline. Keep one selected, because the original mesh did not include a concealed bare scalp. The scarf and poncho can be selected independently; game appearances use at most one at a time. The poncho is open-sided and is paired with the classic torso in current appearances. The poncho's cloth uses shared neck/spine weighting, and overlapping broad body variants or extreme independent cloth animation would require additional fit checks. The current jacket backpack is baked into each torso variant.
+On the Alpine face only, the classic hat and tall hat are fitted to the same hairline. Keep one selected, because the original mesh did not include a concealed bare scalp. The scarf and poncho can be selected independently; game appearances use at most one at a time. The poncho is open-sided and is paired with the classic torso in current appearances. The poncho's cloth uses shared neck/spine weighting, and overlapping broad body variants or extreme independent cloth animation would require additional fit checks. The current jacket backpack is baked into each torso variant.
 
 ## Shared attachment points
 
@@ -39,8 +43,14 @@ All kit objects share Explorer root (0, 0, 0), their mesh transforms are identit
 
 In game the actor already sets model scale .91 and model Y offset .867, so retain those transforms when integrating the kit. The exported GLB contains all named variants simultaneously; choose visibility as in `scripts/explorer_actor.gd`. The player appearance index determines the exact geometry, coat, hat, hair and eye palette. No separate rig or animation handling is needed for alternate pieces. A dedicated hat material mode recolors the independent beanie using its retained knit luminance and normals. Hair and eye colors remain subtle at the match camera distance.
 
+## Selecting a builder
+
+Press **B** or use the Builder button in practice. The selection stays through the practice reveal and retry. Reopening the game starts at the default. Online appearances follow the player ID order through the finale. Each Scout uses the knit gaiter and exactly one independently modeled hair mesh. Use the cropped crown under both new caps. Keep all the Alpine torso, trouser, boot and sleeve selections on their original rig. The original Alpine hair and eye palette shader does not recolor the Scout portrait atlas.
+
+Compare the same yard camera with [Alpine](tools/avatar_kit_previews/alpine.jpg), [spiky](tools/avatar_kit_previews/builder-02.jpg), [swept](tools/avatar_kit_previews/builder-04.jpg) and [cropped](tools/avatar_kit_previews/builder-07.jpg) hair. The [rolling](tools/avatar_kit_previews/rolling.jpg), [walking](tools/avatar_kit_previews/walking.jpg), [celebration](tools/avatar_kit_previews/celebrate.jpg) and [staged four-player fall](tools/avatar_kit_previews/falling.jpg) use the production cameras. In the staged fall the actor descends before the opening reaches both feet. The timing still needs adjustment.
+
 ## Reproducing and validating
 
-`blender -b --python tools/create_avatar_kit.py` rebuilds the kit from the game project's existing `assets/alpine_explorer.glb` into the same asset and Blender edit file. The generator preserves source UVs, normals at the shared seams, and the original rig. For 12 appearances, `godot --headless --path . --script res://tests/avatar_kit.gd` verifies each family selects exactly one part, all 14 modules share the original 17-bone skeleton, and the actor's walking, pushing, celebration and fall procedures execute. The Godot lineup is from `tests/avatar_kit_preview.gd` with the `FROST_AVATAR_PREVIEW` environment variable set.
+Run `blender -b -t 5 --python-exit-code 1 --python tools/create_avatar_kit.py -- --kit-only` in this folder. The generator calls `tools/winter_scout.py` on the optimized CC0 candidate. It preserves the common hairline and UVs, removes 75 disconnected green hood triangles and fits a graphite knit collar weighted across the spine, neck and head. Reimport with Godot 4.7 after regenerating.
 
-The community source is attributed in the main README. All retained textures are byte-identical to the existing Explorer maps. The scarf and poncho geometry were locally modeled, without new Meshy generation or credits.
+Run `godot --headless --script res://tests/avatar_kit.gd` for the 12 geometry combinations, sockets, shared skeleton, resting boot contact and pose checks. In a fresh APPDATA containing `scout-godot-appdata`, run `godot --headless --fixed-fps 60 --script res://tests/avatar_yard.gd`. This stages ball positions and a four-entry result, drives practice input, checks the shooting camera, retry appearance, online selection lock, raised arm and the eliminating platform. For pictures, omit `--headless` and set `FROST_SCOUT_SHOTS` to an existing directory. The yard regression passed headless and rendered at 1600 × 900. The lineup comes from `tests/avatar_kit_preview.gd` with an absolute PNG path in `FROST_AVATAR_PREVIEW`. Physical phone performance remains unverified.

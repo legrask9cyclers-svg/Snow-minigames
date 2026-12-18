@@ -46,6 +46,7 @@ var title_box: PanelContainer
 var clock_box: PanelContainer
 var task_label: Label
 var progress_label: Label
+var mass_label: Label
 var grow_bar: ProgressBar
 var context_label: Label
 var accessory_buttons: Array[Button] = []
@@ -67,6 +68,9 @@ var lobby_panel: PanelContainer
 var lobby_status: Label
 var name_input: LineEdit
 var address_input: LineEdit
+var avatar_button: Button
+var practice_look := 0
+var subtitle: Label
 var multiplayer_button: Button
 var host_transport: OptionButton
 var host_quick: Button
@@ -78,6 +82,7 @@ var touch_toggle: Button
 var touch_stick: Control
 var touch_status_panel: PanelContainer
 var touch_status: Label
+var touch_mass: Label
 var touch_context_panel: PanelContainer
 var touch_context: Label
 var touch_main_panel: PanelContainer
@@ -446,7 +451,7 @@ func create_ui() -> void:
 	var title_col := VBoxContainer.new()
 	title_box.add_child(title_col)
 	text_line(title_col,"FROSTWORKS",28,Color("e9c97d"))
-	text_line(title_col,"SNOWMAN CHALLENGE  /  PRACTICE",13)
+	subtitle = text_line(title_col,"SNOWMAN CHALLENGE  /  PRACTICE",13)
 	clock_box = make_panel(layout,Rect2(553,20,175,86))
 	var clock_col := VBoxContainer.new()
 	clock_box.add_child(clock_col)
@@ -460,6 +465,7 @@ func create_ui() -> void:
 	text_line(side,"BUILD & FINISH",20,Color("e9c97d"))
 	task_label = text_line(side,"BASE   /   0 OF 3",17)
 	progress_label = text_line(side,"Diameter 0.56m",14,Color("a9cbd7"))
+	mass_label = text_line(side,"",15,Color("e9c97d"))
 	grow_bar = ProgressBar.new()
 	grow_bar.min_value = Builder.MIN_RADIUS
 	grow_bar.max_value = Builder.MAX_RADIUS
@@ -504,6 +510,7 @@ func create_ui() -> void:
 	verdict_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	verdict_label.add_theme_color_override("font_outline_color",Color("263846"))
 	verdict_label.add_theme_constant_override("outline_size",8)
+	avatar_button = button(layout,"B  Builder 01/12",cycle_builder)
 	multiplayer_button = button(layout,"MULTIPLAYER",open_lobby)
 	multiplayer_button.position = Vector2(22,114)
 	multiplayer_button.custom_minimum_size.x = 155
@@ -573,6 +580,7 @@ func create_touch_ui() -> void:
 	touch_status_panel.add_child(status_col)
 	text_line(status_col,"FROSTWORKS",23,Color("e9c97d"))
 	touch_status = text_line(status_col,"BASE  /  0 OF 3",21)
+	touch_mass = text_line(status_col,"",21,Color("e9c97d"))
 	touch_context_panel = make_panel(layout,Rect2(250,596,540,100))
 	touch_context = text_line(touch_context_panel,"Roll to the blue ring to stack.",21,Color("e9c97d"))
 	touch_context.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -703,6 +711,13 @@ func set_touch_mode(enabled: bool) -> void:
 	touch_mode = enabled
 	adapt_layout()
 
+func cycle_builder() -> void:
+	if online_mode or submitted or lobby_panel.visible:
+		return
+	practice_look = (practice_look+1)%Explorer.APPEARANCES.size()
+	explorer.set_appearance(practice_look)
+	avatar_button.text = "B  Builder %02d/12" % (practice_look+1)
+
 func adapt_layout() -> void:
 	var screen := get_viewport().get_visible_rect().size
 	if not touch_override and DisplayServer.get_name()!="headless":
@@ -721,6 +736,8 @@ func adapt_layout() -> void:
 	multiplayer_button.position = Vector2(screen.x-320,20) if touch_mode else Vector2(22,114)
 	multiplayer_button.custom_minimum_size = Vector2(178 if touch_mode else 155,68 if touch_mode else 39)
 	touch_toggle.custom_minimum_size.y = 68 if touch_mode else 39
+	avatar_button.position = Vector2(screen.x-320,99) if touch_mode else Vector2(189,114)
+	avatar_button.custom_minimum_size = Vector2(178,64 if touch_mode else 39)
 	touch_stick.position = Vector2(18,screen.y-238)
 	touch_status_panel.position = Vector2(20,20)
 	touch_context_panel.position = Vector2(250,screen.y-120)
@@ -753,6 +770,7 @@ func update_touch_visibility() -> void:
 	decor_panel.visible = playing and not touch_mode and not picking
 	controls_panel.visible = playing and not touch_mode and not picking
 	touch_toggle.visible = playing and not picking
+	avatar_button.visible = playing and not online_mode and not picking and not touch_selector_open and (not touch_mode or not started)
 	multiplayer_button.visible = playing and not online_mode and not picking
 	touch_status_panel.visible = playing and touch_mode and not picking
 	touch_main_panel.visible = playing and touch_mode and not touch_selector_open and not picking
@@ -854,7 +872,12 @@ func on_network_results(rows: Array) -> void:
 			break
 	verdict_label.text = "RANK REVEAL"
 	show_finale()
-	finale.begin_contest(rows)
+	var ids := rows.map(func(row): return int(row.id))
+	ids.sort()
+	var cast := rows.duplicate(true)
+	for row in cast:
+		row.appearance = ids.find(int(row.id))
+	finale.begin_contest(cast)
 
 func mark_dirty() -> void:
 	if is_instance_valid(timer_label):
@@ -959,7 +982,7 @@ func _physics_process(delta: float) -> void:
 				if player.position.length()<1.3 and builder.balls.size()>0:
 					player.position = player.position.normalized()*1.3
 			elif builder.loose.visible:
-				var speed := lerpf(4.7,3.6,clampf(builder.rolling_radius/1.62,0.0,1.0))
+				var speed: float = builder.rolling_speed_mps()
 				var distance: float = builder.roll(world_direction*speed*delta)
 				player.position = builder.rolling_position-world_direction*(builder.rolling_radius+.26)
 				stamp_distance += distance
@@ -1033,7 +1056,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		if event.keycode==KEY_ESCAPE: close_stick_picker()
 		elif event.keycode>=KEY_1 and event.keycode<=KEY_8: choose_stick(stick_page*8+event.keycode-KEY_1)
 		return
-	if event.keycode==KEY_SPACE:
+	if event.keycode==KEY_B:
+		cycle_builder()
+	elif event.keycode==KEY_SPACE:
 		stack_ball()
 	elif event.keycode==KEY_TAB:
 		toggle_collect()
@@ -1110,20 +1135,31 @@ func update_camera(delta: float) -> void:
 	camera.position = camera_focus+offset
 	camera.look_at(camera_focus)
 
+func format_mass(kg: float) -> String:
+	var digits := str(roundi(kg))
+	if digits.length()>3:
+		digits = digits.insert(digits.length()-3,",")
+	return digits+" kg"
+
 func refresh_ui() -> void:
 	if submitted:
 		return
 	var secs := ceili(round_time)
 	timer_label.text = "%d:%02d" % [secs/60,secs%60]
 	timer_label.add_theme_color_override("font_color",Color("f0a098") if secs<15 else Color("ecf4f4"))
+	subtitle.text = "SNOWMAN CHALLENGE  /  MATCH" if online_mode else "SNOWMAN CHALLENGE  /  PRACTICE"
 	round_label.text = "MATCH TIME" if online_mode else ("ROUND TIME" if started else "READY TO ROLL")
 	var count: int = builder.balls.size()
 	task_label.text = "%s  /  %d OF 3" % [["BASE","BODY","HEAD","COMPLETE"][count],count]
 	if builder.loose.visible:
 		progress_label.text = "Diameter %.2f m  |  shape %.0f%%" % [2.0*builder.rolling_radius,builder.rolling_squash*100.0]
+		mass_label.text = "Ball "+format_mass(builder.rolling_mass_kg())
+		if count>0:
+			mass_label.text += "  •  Total "+format_mass(builder.total_mass_kg())
 		grow_bar.value = builder.rolling_radius
 	else:
 		progress_label.text = "Height %.2f m  |  decorate now" % builder.height()
+		mass_label.text = "Total snow "+format_mass(builder.total_mass_kg())
 		grow_bar.value = Builder.MAX_RADIUS
 	var waiting := pending_accessory!=&""
 	primary_button.disabled = waiting or (count==3 and carried_accessory==&"")
@@ -1148,6 +1184,7 @@ func refresh_ui() -> void:
 		context_label.text = "Roll to the blue ring to place the %s. Leave time for decorations." % ["base","body","head"][count]
 	if is_instance_valid(touch_status):
 		touch_status.text = task_label.text+"\n"+progress_label.text
+		touch_mass.text = mass_label.text
 		touch_context.text = context_label.text.replace("SPACE","STACK / PLACE")
 		if touch_mode and collect_mode and carried_accessory==&"" and not waiting:
 			touch_context.text = "Walk to a supply table, tap Supplies, then choose an item." if highlight<=0.0 else touch_context.text
@@ -1190,7 +1227,7 @@ func submit() -> void:
 	result = Judge.evaluate(builder.snapshot())
 	result_heading = "PRACTICE  •  %d / 100" % result.total
 	show_finale()
-	finale.begin(builder.snapshot())
+	finale.begin(builder.snapshot(),practice_look)
 
 func show_finale() -> void:
 	title_box.hide()
@@ -1251,7 +1288,7 @@ func reset_build() -> void:
 	builder.reset()
 	player.show()
 	if explorer.has_method("set_appearance"):
-		explorer.set_appearance(0)
+		explorer.set_appearance(practice_look)
 	player.position = builder.rolling_position+Vector3(-.55,0,0.65)
 	camera.make_current()
 	started = false

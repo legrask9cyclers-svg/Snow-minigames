@@ -43,7 +43,7 @@ func one_round(capacity: int, port: int, transport: String) -> void:
 		peers[i].match_started.connect(func(_duration:float): starts.append(i))
 		peers[i].countdown_changed.connect(func(seconds:float): clocks[i] = seconds)
 		peers[i].results_ready.connect(func(results:Array): all_results[i] = results)
-	check(peers[0].host_match(capacity,"Player",port,1.0,transport)==OK,"Host starts: %s"%transport)
+	check(peers[0].host_match(capacity,"Player",port,1.0,transport,"127.0.0.1")==OK,"Host starts: %s"%transport)
 	check(peers[0].get_transport()==transport,"Host selects the requested transport")
 	for i in range(1,capacity-1):
 		check(peers[i].join_match(endpoint(transport,port),"Player",port)==OK,"Client begins joining")
@@ -113,7 +113,7 @@ func disconnect_round(port: int, transport: String) -> void:
 	for i in peers.size():
 		peers[i].match_started.connect(func(_duration:float): starts.append(i))
 		peers[i].match_aborted.connect(func(_message:String): aborted.append(i))
-	check(peers[0].host_match(4,"Host",port,10.0,transport)==OK,"Disconnect test hosts")
+	check(peers[0].host_match(4,"Host",port,10.0,transport,"127.0.0.1")==OK,"Disconnect test hosts")
 	check(peers[1].join_match(endpoint(transport,port),"Guest A",port)==OK,"Guest joins")
 	check(await wait_for(func():return peers[0].get_players().size()==2,3000),"Guest joined")
 	peers[1].leave_match()

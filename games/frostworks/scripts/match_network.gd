@@ -52,12 +52,14 @@ func _ready() -> void:
 	multiplayer.connection_failed.connect(_on_connection_failed)
 	multiplayer.server_disconnected.connect(_on_server_disconnected)
 
-func host_match(capacity: int, display_name: String, port := DEFAULT_PORT, duration_seconds := DEFAULT_DURATION, transport := TRANSPORT_ENET) -> Error:
+func host_match(capacity: int, display_name: String, port := DEFAULT_PORT, duration_seconds := DEFAULT_DURATION, transport := TRANSPORT_ENET, bind_address := "*") -> Error:
 	if capacity != QUICK_CAPACITY and capacity != GRAND_CAPACITY:
 		return ERR_INVALID_PARAMETER
 	if port < 1 or port > 65535 or not is_finite(duration_seconds) or duration_seconds < 1.0 or duration_seconds > 300.0:
 		return ERR_INVALID_PARAMETER
 	if transport != TRANSPORT_ENET and transport != TRANSPORT_WEBSOCKET:
+		return ERR_INVALID_PARAMETER
+	if bind_address != "*" and not bind_address.is_valid_ip_address():
 		return ERR_INVALID_PARAMETER
 	if OS.has_feature("web"):
 		network_error.emit("Browser players join a WebSocket match. Run the host on desktop.")
@@ -71,10 +73,11 @@ func host_match(capacity: int, display_name: String, port := DEFAULT_PORT, durat
 	var error: Error
 	if transport == TRANSPORT_WEBSOCKET:
 		var websocket := WebSocketMultiplayerPeer.new()
-		error = websocket.create_server(port)
+		error = websocket.create_server(port,bind_address)
 		peer = websocket
 	else:
 		var enet := ENetMultiplayerPeer.new()
+		enet.set_bind_ip(bind_address)
 		error = enet.create_server(port, capacity - 1)
 		peer = enet
 	if error != OK:

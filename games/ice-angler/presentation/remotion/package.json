@@ -1,0 +1,14 @@
+{
+  "name": "ice-angler-judging",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src.jsx --no-open",
+    "judging": "remotion render src.jsx IceAnglerJudging out/ice-angler-judging.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.547"
+  }
+}

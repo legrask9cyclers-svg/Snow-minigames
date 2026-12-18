@@ -25,15 +25,15 @@ const EYES := [Color("#795b3c"),Color("#578fac"),Color("#56865a"),Color("#755a33
 ## rig, so clothing exchanges preserve skinning and the actor's stride.
 const APPEARANCES := [
 	["Classic","Beanie","Classic","Classic","Classic",""],
-	["Round","Tall","Classic","Padded","Classic","Scarf"],
+	["Scout","","Classic","Padded","Padded","Scarf","Spiky"],
 	["Classic","Tall","Broad","Padded","Padded",""],
-	["Round","Beanie","Classic","Classic","Classic","Poncho"],
-	["Classic","Beanie","Broad","Classic","Padded","Scarf"],
+	["Summit","","Classic","Classic","Classic","Poncho","Swept"],
+	["Scout","Harbour","Broad","Classic","Padded","Scarf","Cropped"],
 	["Round","Tall","Broad","Classic","Classic",""],
-	["Round","Beanie","Broad","Padded","Padded","Scarf"],
-	["Classic","Tall","Classic","Classic","Classic","Poncho"],
+	["Summit","","Broad","Padded","Padded","","Cropped"],
+	["Scout","Pilot","Classic","Classic","Classic","Poncho","Cropped"],
 	["Round","Tall","Classic","Classic","Padded",""],
-	["Classic","Beanie","Classic","Padded","Padded","Scarf"],
+	["Summit","","Broad","Padded","Padded","Scarf","Spiky"],
 	["Classic","Tall","Broad","Classic","Classic",""],
 	["Round","Beanie","Classic","Padded","Padded",""],
 ]
@@ -55,6 +55,8 @@ func _ready() -> void:
 	for part: MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
 		var part_name := String(part.name)
 		avatar_parts[part_name] = part
+		if part_name in ["Head_Scout","Head_Summit","Hat_Harbour","Hat_Pilot"] or part_name.begins_with("Hair_"):
+			continue # Own portrait atlas and fitted cap materials.
 		if part_name.begins_with("Hat_"):
 			part.set_surface_override_material(0,hat_material)
 		elif not part_name.begins_with("Accessory_"):
@@ -78,7 +80,11 @@ func set_appearance(index: int) -> void:
 		var choice: Array = APPEARANCES[appearance_index]
 		var visible_parts := ["Legs_Classic", "Boots_Classic"]
 		for i in range(PART_FAMILIES.size()):
-			visible_parts.append(PART_FAMILIES[i] + "_" + choice[i])
+			if choice[i] != "":
+				visible_parts.append(PART_FAMILIES[i] + "_" + choice[i])
+		if choice.size() > 6:
+			visible_parts.append("Hair_" + choice[6])
+			visible_parts.append("Accessory_Gaiter")
 		if choice[5] != "":
 			visible_parts.append("Accessory_" + choice[5])
 		for part_name in avatar_parts:

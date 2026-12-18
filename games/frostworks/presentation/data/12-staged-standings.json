@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "contestants": [
+    {"rank":1,"name":"QA Large 1","total":94,"scores":{"Size":28,"Shape":19,"Design":14,"Balance":14,"Finish":19},"feedback":"Staged judging example.","source":"Staged fixture · offline rubric"},
+    {"rank":2,"name":"QA Large 2","total":90,"scores":{"Size":27,"Shape":18,"Design":13,"Balance":14,"Finish":18},"feedback":"Staged judging example.","source":"Staged fixture · offline rubric"},
+    {"rank":3,"name":"QA Large 3","total":86,"scores":{"Size":26,"Shape":17,"Design":13,"Balance":13,"Finish":17},"feedback":"Staged judging example.","source":"Staged fixture · offline rubric"},
+    {"rank":4,"name":"QA Large 4","total":82,"scores":{"Size":25,"Shape":16,"Design":12,"Balance":13,"Finish":16},"feedback":"Staged judging example.","source":"Staged fixture · offline rubric"},
+    {"rank":5,"name":"QA Large 5","total":78,"scores":{"Size":24,"Shape":15,"Design":12,"Balance":12,"Finish":15},"feedback":"Staged judging example.","source":"Staged fixture · offline rubric"},
+    {"rank":6,"name":"QA Large 6","total":74,"scores":{"Size":23,"Shape":14,"Design":11,"Balance":12,"Finish":14},"feedback":"Staged judging example.","source":"Staged fixture · offline rubric"},
+    {"rank":7,"name":"QA Large 7","total":70,"scores":{"Size":22,"Shape":13,"Design":10,"Balance":11,"Finish":14},"feedback":"Staged judging example.","source":"Staged fixture · offline rubric"},
+    {"rank":8,"name":"QA Large 8","total":66,"scores":{"Size":21,"Shape":12,"Design":9,"Balance":11,"Finish":13},"feedback":"Staged judging example.","source":"Staged fixture · offline rubric"},
+    {"rank":9,"name":"QA Large 9","total":62,"scores":{"Size":20,"Shape":11,"Design":8,"Balance":10,"Finish":13},"feedback":"Staged judging example.","source":"Staged fixture · offline rubric"},
+    {"rank":10,"name":"QA Large 10","total":58,"scores":{"Size":18,"Shape":10,"Design":8,"Balance":10,"Finish":12},"feedback":"Staged judging example.","source":"Staged fixture · offline rubric"},
+    {"rank":11,"name":"QA Large 11","total":54,"scores":{"Size":17,"Shape":9,"Design":7,"Balance":9,"Finish":12},"feedback":"Staged judging example.","source":"Staged fixture · offline rubric"},
+    {"rank":12,"name":"QA Large 12","total":50,"scores":{"Size":16,"Shape":8,"Design":6,"Balance":9,"Finish":11},"feedback":"Staged judging example.","source":"Staged fixture · offline rubric"}
+  ]
+}

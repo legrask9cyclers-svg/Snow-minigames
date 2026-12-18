@@ -1,0 +1,17 @@
+{
+  "name": "frostworks-presentation",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src.jsx --no-open",
+    "title": "remotion render src.jsx FrostworksTitle out/Frostworks-title-countdown.mp4",
+    "judging": "remotion render src.jsx FrostworksJudging out/Frostworks-judging-demo.mp4",
+    "trailer": "remotion render src.jsx FrostworksTrailer out/Frostworks-prototype-trailer.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/media": "4.0.547",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.547"
+  }
+}

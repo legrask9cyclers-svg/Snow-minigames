@@ -1,0 +1,10 @@
+.godot/
+tools/.scratch/
+release/*.exe
+release/*.pck
+web-release/*.html
+web-release/*.wasm
+web-release/*.pck
+web-release/*.js
+web-release/*.png
+*.tmp

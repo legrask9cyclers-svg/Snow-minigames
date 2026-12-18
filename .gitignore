@@ -1,0 +1,13 @@
+.godot/
+node_modules/
+release/
+build/
+.scratch/
+*.log
+*.tmp
+*.exe
+*.pck
+*.zip
+.env
+.env.*
+!.env.example

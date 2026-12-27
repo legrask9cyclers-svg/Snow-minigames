@@ -1,0 +1,3 @@
+# Fletcher sound bank for Snow-minigames
+
+31 original deterministic effects rendered by Pocket Score Writer SFX engine (branch pocket-score-writer, commit 30e500ef92a2b3c9fde0ddecf3a250fae0b5c8e3). Editable recipes and manifest included. OGG 44.1 kHz: mono one-shots, stereo loops. The asset bank alone does not replace established audio or add all event hooks; desktop integration and full in-engine listening are pending. For loops use explicit AudioStreamOggVorbis.loop or Web Audio looping. All files decoded and measured, 13 loop assets crossfaded across the portfolio. Do not overwrite originals; select variants per event and use current audio buses/settings.

@@ -1,0 +1,31 @@
+"snow_step_1" snowsteps seed 62766 pitch 45 length 25 noise 53 bright 51
+"snow_step_2" snowsteps seed 602081 pitch 41 length 25 noise 53 bright 51
+"ice_skate_1" whoosh seed 313976 pitch 62 length 41 noise 71 bright 69
+"ice_skate_2" whoosh seed 450220 pitch 58 length 41 noise 71 bright 69
+"hockey_puck_1" knock seed 419526 pitch 55 length 21 noise 46 bright 60
+"hockey_puck_2" knock seed 448213 pitch 51 length 21 noise 46 bright 60
+"goal_1" cheer seed 58133 pitch 58 length 41 noise 32 bright 62
+"goal_2" cheer seed 299321 pitch 54 length 41 noise 32 bright 62
+"fishing_splash_1" splash seed 612724 length 36 noise 25 bright 60
+"fishing_splash_2" splash seed 199753 pitch 46 length 36 noise 25 bright 60
+"ski_glide_1" whoosh seed 947870 pitch 34 length 43 noise 61 bright 47
+"ski_glide_2" whoosh seed 750266 pitch 30 length 43 noise 61 bright 47
+"sleigh_1" magic seed 175449 length 25 noise 18 bright 52
+"sleigh_2" magic seed 398379 pitch 46 length 25 noise 18 bright 52
+"shelter_1" creak seed 285578 pitch 35 length 35 noise 43 bright 49
+"shelter_2" creak seed 609479 pitch 31 length 35 noise 43 bright 49
+"blizzard_1" wind seed 274710 pitch 29 length 70 noise 78 bright 58 loop
+"timer_1" countdown seed 670047 pitch 46 length 43 noise 11 bright 62
+"timer_2" countdown seed 276376 pitch 42 length 43 noise 11 bright 62
+"ui_tick_1" tick seed 814072 pitch 53 length 12 noise 10
+"ui_tick_2" tick seed 421669 pitch 49 length 12 noise 10
+"ui_confirm_1" select seed 653730 pitch 57 length 21 noise 10 bright 54
+"ui_confirm_2" select seed 144130 pitch 53 length 21 noise 10 bright 54
+"ui_back_1" back seed 57380 pitch 44 length 20 noise 10 bright 43
+"ui_back_2" back seed 716409 pitch 40 length 20 noise 10 bright 43
+"ui_error_1" lose seed 718848 pitch 36 length 24 noise 22 bright 43
+"ui_error_2" lose seed 201588 pitch 32 length 24 noise 22 bright 43
+"reward_1" coin seed 157511 pitch 66 length 28 noise 12 bright 65
+"reward_2" coin seed 542735 pitch 62 length 28 noise 12 bright 65
+"success_1" levelup seed 979071 pitch 54 length 42 noise 9 bright 59
+"success_2" levelup seed 234217 length 42 noise 9 bright 59
